@@ -327,7 +327,7 @@ sudo apt install python3-colcon-common-extensions python3-pip
 ### 5.2 FastAPI GUI Python packages (once)
 
 ```bash
-pip3 install --user -r /home/samyak/Ping360_ros_driver/ros2_ws/src/ping360_driver/gui-requirements.txt
+pip3 install --user -r /path/to/Ping360_ros_driver/ros2_ws/src/ping360_driver/gui-requirements.txt
 ```
 
 Adjust the path if your clone lives elsewhere. Without this, `ping360_gui` will crash on `import fastapi` / `import websockets`.
@@ -351,7 +351,7 @@ groups   # should include dialout
 Replace the path if needed.
 
 ```bash
-cd /home/samyak/Ping360_ros_driver/ros2_ws
+cd /path/to/Ping360_ros_driver/ros2_ws
 source /opt/ros/humble/setup.bash
 colcon build --packages-select ping360_msgs ping360_driver
 source install/setup.bash
@@ -401,7 +401,7 @@ Default baud in this stack is **115200** (`config/ping360_driver.yaml`). Overrid
 
 ```bash
 source /opt/ros/humble/setup.bash
-source /home/samyak/Ping360_ros_driver/ros2_ws/install/setup.bash
+source /path/to/Ping360_ros_driver/ros2_ws/install/setup.bash
 ros2 launch ping360_driver ping360_bringup.launch.py serial_port:=/dev/ttyUSB0
 ```
 
@@ -417,7 +417,7 @@ You should see logs along the lines of:
 
 ```bash
 source /opt/ros/humble/setup.bash
-source /home/samyak/Ping360_ros_driver/ros2_ws/install/setup.bash
+source /path/to/Ping360_ros_driver/ros2_ws/install/setup.bash
 ros2 topic list
 ros2 topic echo /ping360/status --once
 ros2 topic hz /ping360/auto_device_data
@@ -596,7 +596,7 @@ The recorder process must have `**ros2` on PATH** (same Humble + workspace overl
 
 ```bash
 source /opt/ros/humble/setup.bash
-source /home/samyak/Ping360_ros_driver/ros2_ws/install/setup.bash
+source /path/to/Ping360_ros_driver/ros2_ws/install/setup.bash
 ros2 launch ping360_driver ping360_web_only.launch.py
 ```
 
@@ -604,7 +604,7 @@ ros2 launch ping360_driver ping360_web_only.launch.py
 
 ```bash
 source /opt/ros/humble/setup.bash
-source /home/samyak/Ping360_ros_driver/ros2_ws/install/setup.bash
+source /path/to/Ping360_ros_driver/ros2_ws/install/setup.bash
 ros2 bag play /path/to/your_bag
 ```
 
@@ -622,7 +622,7 @@ Then open the GUI or explorer and select `/ping360/scan_image`.
 
 ```bash
 source /opt/ros/humble/setup.bash
-source /home/samyak/Ping360_ros_driver/ros2_ws/install/setup.bash
+source /path/to/Ping360_ros_driver/ros2_ws/install/setup.bash
 
 ros2 run ping360_driver ping360_driver_node --ros-args -p serial_port:=/dev/ttyUSB0
 ros2 run ping360_driver ping360_recorder_node
@@ -688,7 +688,7 @@ means this workspace was **not sourced**. Fix:
 
 ```bash
 source /opt/ros/humble/setup.bash
-source /home/samyak/Ping360_ros_driver/ros2_ws/install/setup.bash
+source /path/to/Ping360_ros_driver/ros2_ws/install/setup.bash
 ```
 
 Open a **new** terminal if you already sourced `ping360_sonar` and things still look wrong. `ping360_sonar` is a **different** project (`ping360_sonar` / `ping360_sonar_msgs` packages). This repo’s packages are `**ping360_driver`** and `**ping360_msgs**`.
@@ -736,10 +736,10 @@ Driver logs to watch: `Serial open`, `Sent protocol request + auto_transmit`, se
 # 1. Once: Humble, rosbridge, serial, GUI pip deps, dialout
 # 2. Every terminal:
 source /opt/ros/humble/setup.bash
-source /home/samyak/Ping360_ros_driver/ros2_ws/install/setup.bash
+source /path/to/Ping360_ros_driver/ros2_ws/install/setup.bash
 
 # 3. First time / after code changes:
-cd /home/samyak/Ping360_ros_driver/ros2_ws
+cd /path/to/Ping360_ros_driver/ros2_ws
 colcon build --packages-select ping360_msgs ping360_driver
 source install/setup.bash
 
